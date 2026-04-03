@@ -1,0 +1,139 @@
+--// Quân Hub Pro - Freeze Ice Visual
+--// by gmaxx74
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- UI
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+
+-- Icon
+local Icon = Instance.new("TextButton")
+Icon.Size = UDim2.new(0, 50, 0, 50)
+Icon.Position = UDim2.new(0, 10, 0.5, -25)
+Icon.Text = "Quân"
+Icon.BackgroundColor3 = Color3.fromRGB(0,170,255)
+Icon.TextColor3 = Color3.new(1,1,1)
+Icon.Parent = ScreenGui
+
+-- Menu
+local Menu = Instance.new("Frame")
+Menu.Size = UDim2.new(0, 260, 0, 240)
+Menu.Position = UDim2.new(0.5, -130, 0.5, -120)
+Menu.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Menu.Visible = false
+Menu.Active = true
+Menu.Draggable = true
+Menu.Parent = ScreenGui
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1,0,0,35)
+Title.Text = "Quân Hub - Freeze Ice"
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.new(1,1,1)
+Title.TextScaled = true
+Title.Parent = Menu
+
+-- By
+local By = Instance.new("TextLabel")
+By.Size = UDim2.new(1,0,0,20)
+By.Position = UDim2.new(0,0,0.12,0)
+By.Text = "by gmaxx74"
+By.BackgroundTransparency = 1
+By.TextColor3 = Color3.fromRGB(150,150,150)
+By.TextScaled = true
+By.Parent = Menu
+
+-- Textbox
+local TextBox = Instance.new("TextBox")
+TextBox.Size = UDim2.new(0.8,0,0,35)
+TextBox.Position = UDim2.new(0.1,0,0.3,0)
+TextBox.PlaceholderText = "Enter Player Name"
+TextBox.Parent = Menu
+
+-- Freeze Button
+local FreezeBtn = Instance.new("TextButton")
+FreezeBtn.Size = UDim2.new(0.35,0,0,35)
+FreezeBtn.Position = UDim2.new(0.1,0,0.65,0)
+FreezeBtn.Text = "Freeze"
+FreezeBtn.BackgroundColor3 = Color3.fromRGB(0,200,255)
+FreezeBtn.TextColor3 = Color3.new(1,1,1)
+FreezeBtn.Parent = Menu
+
+-- Unfreeze Button
+local UnfreezeBtn = Instance.new("TextButton")
+UnfreezeBtn.Size = UDim2.new(0.35,0,0,35)
+UnfreezeBtn.Position = UDim2.new(0.55,0,0.65,0)
+UnfreezeBtn.Text = "Unfreeze"
+UnfreezeBtn.BackgroundColor3 = Color3.fromRGB(255,100,100)
+UnfreezeBtn.TextColor3 = Color3.new(1,1,1)
+UnfreezeBtn.Parent = Menu
+
+-- Toggle Menu
+Icon.MouseButton1Click:Connect(function()
+	Menu.Visible = not Menu.Visible
+end)
+
+-- Freeze function (visual)
+local function freezePlayer(name)
+	for _, player in pairs(Players:GetPlayers()) do
+		if string.find(string.lower(player.Name), string.lower(name)) then
+			local char = player.Character
+			if char then
+				
+				for _, part in pairs(char:GetDescendants()) do
+					if part:IsA("BasePart") then
+						part.Anchored = true
+						
+						-- Ice effect
+						part.Material = Enum.Material.Ice
+						part.Color = Color3.fromRGB(150, 200, 255)
+						part.Transparency = 0.2
+					end
+				end
+				
+				local hum = char:FindFirstChildOfClass("Humanoid")
+				if hum then
+					hum:ChangeState(Enum.HumanoidStateType.Physics)
+				end
+				
+			end
+		end
+	end
+end
+
+-- Unfreeze function
+local function unfreezePlayer(name)
+	for _, player in pairs(Players:GetPlayers()) do
+		if string.find(string.lower(player.Name), string.lower(name)) then
+			local char = player.Character
+			if char then
+				
+				for _, part in pairs(char:GetDescendants()) do
+					if part:IsA("BasePart") then
+						part.Anchored = false
+						
+						-- reset visual
+						part.Material = Enum.Material.Plastic
+						part.Transparency = 0
+					end
+				end
+				
+			end
+		end
+	end
+end
+
+-- Buttons
+FreezeBtn.MouseButton1Click:Connect(function()
+	if TextBox.Text ~= "" then
+		freezePlayer(TextBox.Text)
+	end
+end)
+
+UnfreezeBtn.MouseButton1Click:Connect(function()
+	if TextBox.Text ~= "" then
+		unfreezePlayer(TextBox.Text)
+	end
+end)
